@@ -16,11 +16,11 @@ public struct GlimmerButtonStyle: ButtonStyle {
         @available(*, deprecated, renamed: "glass", message: "Buttons are glass now; the colour is in the edge light.")
         case filled(Color)
 
-        public static let primary = Kind.glass(Tokens.primary)
-        public static let secondary = Kind.glass(Tokens.secondary)
-        public static let success = Kind.glass(Tokens.success)
-        public static let warning = Kind.glass(Tokens.warning)
-        public static let danger = Kind.glass(Tokens.danger)
+        public static var primary: Kind { .glass(Tokens.primary) }
+        public static var secondary: Kind { .glass(Tokens.secondary) }
+        public static var success: Kind { .glass(Tokens.success) }
+        public static var warning: Kind { .glass(Tokens.warning) }
+        public static var danger: Kind { .glass(Tokens.danger) }
     }
 
     var kind: Kind
