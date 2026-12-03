@@ -217,6 +217,13 @@ VStack(spacing: 16) {
 .glimmerFrost(2)     // 1 clear … 5 milky
 ```
 
+To use your own colours, set them once at launch, before any view draws (the Swift side of `--gl-primary`):
+
+```swift
+Tokens.primary = Color(red: 0.91, green: 0.71, blue: 0.35)
+Tokens.secondary = Color(red: 0.18, green: 0.60, blue: 0.63)
+```
+
 It includes `.glass()` for any view, button and card styles, `SearchField`, `MenuRow`, `Sidebar`, `Widget`, `Badge`, `StatusDot`, `Avatar`, `Banner`, `Stat`, `Bubble`, `Orb`, `Flare`, a theme for Swift Charts (`.glimmerChartStyle()`), and `StockChart`, `RSIChart`, `MACDChart`, `RadarChart` and `ChordDiagram`. Toggle, Slider, Picker, sheets and the other system controls stay native; the theme tints them. Put `GlimmerGallery()` in an Xcode preview to see everything.
 
 ## Accessibility and platform support

@@ -40,7 +40,16 @@ export default function CustomizePage() {
           </tbody>
         </table>
       </div>
-      <CodeBox tabs={[tab("CSS", "css", ":root {\n  --gl-primary: #e8b45a;   /* gold */\n  --gl-secondary: #2f9aa0; /* teal */\n}")]} />
+      <CodeBox
+        tabs={[
+          tab("CSS", "css", ":root {\n  --gl-primary: #e8b45a;   /* gold */\n  --gl-secondary: #2f9aa0; /* teal */\n}"),
+          tab(
+            "SwiftUI",
+            "swift",
+            "// Once at launch, before any view draws. Every colour above is a Tokens property.\n@main\nstruct MyApp: App {\n    init() {\n        Tokens.primary = Color(red: 0.91, green: 0.71, blue: 0.35)   // gold\n        Tokens.secondary = Color(red: 0.18, green: 0.60, blue: 0.63) // teal\n    }\n    ...\n}",
+          ),
+        ]}
+      />
 
       <h2>Light and dark</h2>
       <p>
@@ -92,7 +101,7 @@ export default function CustomizePage() {
         Set how frosted the glass is with <code>frost-1</code> to <code>frost-5</code>, on <code>&lt;html&gt;</code> for everything or on one
         surface. Try the slider in the navbar, or see <Link className="link" href="/components/frost">Frost</Link>.
       </p>
-      <CodeBox tabs={[tab("HTML", "html", '<html class="frost-2">')]} />
+      <CodeBox tabs={[tab("HTML", "html", '<html class="frost-2">'), tab("SwiftUI", "swift", "ContentView()\n    .glimmerFrost(2) // 1 clear … 5 milky")]} />
 
       <h2>Fonts</h2>
       <p>

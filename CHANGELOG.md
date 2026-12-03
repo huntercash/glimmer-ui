@@ -4,8 +4,9 @@ Every release of Glimmer, newest first. The docs site shows this file at glimmer
 Each entry is a `## version · date` heading followed by a flat list. Start a line with
 `Docs:` or `Swift:` when the change is not in the web kit.
 
-## Unreleased
+## 0.2.0 · 2026-12-03
 
+- Swift: colours are settable. Set `Tokens.primary`, `Tokens.secondary` or any other colour once at launch, as the web does with `--gl-primary`; the button kinds follow. Needs Swift 5.10 (Xcode 15.3) or later.
 - Sidebar: a column of menus that folds to a rail of icons, with search (⌘K), rows you can drag between lists, and a handle on its edge. Needs `behaviors.js`.
 - Swift: `Sidebar`, the same thing in SwiftUI: bind your sections, the selection and whether it is folded.
 - Menu rows can be a `<label>`, so a row can hold a toggle.

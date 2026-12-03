@@ -85,7 +85,9 @@ public enum Tokens {
 ${[
   `    public static let fontSans = ${JSON.stringify(t.font.sans)}`,
   `    public static let fontMono = ${JSON.stringify(t.font.mono)}`,
-  ...colors.map(([k, v]) => `    public static let ${camel(k)} = ${swiftColor(v)}`),
+  // Colours are settable, like the web's --gl-* variables: set them once at launch, before any view draws.
+  // nonisolated(unsafe) because nothing locks them; writing one while views are drawing is unsupported.
+  ...colors.map(([k, v]) => `    public nonisolated(unsafe) static var ${camel(k)} = ${swiftColor(v)}`),
   ...radii.map(([k, v]) => `    public static let ${camel(`radius-${k}`)}: CGFloat = ${v}`),
   ...durations.map(([k, v]) => `    public static let ${camel(`duration-${k}`)}: Double = ${v / 1000}`),
 ].join("\n")}
